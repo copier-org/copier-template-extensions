@@ -57,14 +57,14 @@ class ContextHook(Extension):
                 blocks: dict[str, Callable],
                 globals: MutableMapping[str, Any] | None = None,  # noqa: A002
             ):
-                if extension_self.update is not _sentinel:  # ty:ignore[unresolved-attribute]
+                if extension_self.update is not _sentinel:  # ty:ignore[missing-attribute]
                     warnings.warn(
                         "The `update` attribute of `ContextHook` subclasses is deprecated. "
                         "The `hook` method should now always modify the `context` in place.",
                         DeprecationWarning,
                         stacklevel=1,
                     )
-                if "_copier_conf" in parent and (context := extension_self.hook(parent)) is not None:  # ty:ignore[unresolved-attribute]
+                if "_copier_conf" in parent and (context := extension_self.hook(parent)) is not None:  # ty:ignore[missing-attribute]
                     parent.update(context)
                     warnings.warn(
                         "Returning a dict from the `hook` method is deprecated. "

@@ -89,7 +89,7 @@ class TemplateExtensionLoader(Extension):
 
     def _import_template_module(self, relative_path: str | Path) -> ModuleType:
         module_name = Path(relative_path).stem
-        for search_path in self.environment.loader.searchpath:  # ty:ignore[unresolved-attribute]
+        for search_path in self.environment.loader.searchpath:  # ty:ignore[missing-attribute]
             template_relative_path = Path(search_path) / relative_path
             if template_relative_path.exists():
                 break
@@ -102,7 +102,9 @@ class TemplateExtensionLoader(Extension):
             module_full_name := f"copier_template_extensions.{module_name}",
             template_relative_path,
         )
-        module = module_from_spec(spec)  # ty:ignore[invalid-argument-type]
+        if spec is None or spec.loader is None:
+            raise UserMessageError(f"Could not load extension module '{relative_path}'")
+        module = module_from_spec(spec)
         sys.modules[module_full_name] = module
-        spec.loader.exec_module(module)  # ty:ignore[unresolved-attribute]
+        spec.loader.exec_module(module)
         return module
